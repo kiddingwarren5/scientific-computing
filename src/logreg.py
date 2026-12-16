@@ -46,8 +46,8 @@ class LogisticRegression:
     y : numpy.ndarray, shape (n,)
         Labels in {-1, +1}.
     lam : float
-        Regularization parameter (lam > 0); equal to the strong convexity
-        constant c of the objective.
+        Regularization parameter (lam >= 0); equal to the strong convexity
+        constant c of the objective if it is positive.
 
     Attributes
     ----------

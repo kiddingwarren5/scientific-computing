@@ -1,5 +1,5 @@
 """Source package for the final project
-"Stochastic gradient methods in theory and practice".
+"Stochastic Gradient Methods in Theory and Practice".
 
 Modules
 -------

@@ -168,33 +168,3 @@ def run_gd(problem, w1, alpha, n_iter, tol=0.0):
             break
         w = w - alpha * problem.grad(w)
     return np.array(gaps)
-
-
-def find_cost(costs, gaps, eps):
-    """Find the cost at which a convergence curve first reaches the accuracy ``eps``.
-
-    Parameters
-    ----------
-    costs : numpy.ndarray, shape (m,)
-        Increasing cost (number of sample gradients) at the recorded iterates.
-    gaps : numpy.ndarray, shape (m,)
-        Optimality gaps at the recorded iterates.
-    eps : float
-        Target accuracy.
-
-    Returns
-    -------
-    float
-        Cost at which the gap first falls to ``eps``, interpolated linearly in
-        log-log scale between the two neighboring records, or ``nan`` if the
-        curve never reaches ``eps``.
-    """
-    below = np.nonzero(np.asarray(gaps) <= eps)[0]
-    if len(below) == 0:
-        return float("nan")
-    i = int(below[0])
-    if i == 0 or costs[i - 1] <= 0:
-        return float(costs[i])
-    x0, x1 = np.log(costs[i - 1]), np.log(costs[i])
-    y0, y1 = np.log(gaps[i - 1]), np.log(gaps[i])
-    return float(np.exp(x0 + (np.log(eps) - y0) * (x1 - x0) / (y1 - y0)))
