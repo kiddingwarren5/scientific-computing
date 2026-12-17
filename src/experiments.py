@@ -32,7 +32,7 @@ TIMING_REPEATS = 3   # repetitions of every timing; the median is reported
 
 # Larger sans-serif fonts, used by Figures 2 to 4.
 SANS_STYLE = {"font.family": "sans-serif", "mathtext.fontset": "dejavusans", "font.size": 9,
-              "axes.labelsize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8,
+              "axes.labelsize": 9, "axes.titlesize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8,
               "legend.fontsize": 8, "lines.markersize": 5}
 
 
@@ -285,13 +285,14 @@ def run_experiment_2(problem, w1, fig_dir):
     # ------------------------------------------------------------------ figure
     with plt.rc_context(SANS_STYLE):
         fig, ax = plt.subplots(figsize=(3.5, 2.14))
-        fig.subplots_adjust(left=0.188, right=0.988, bottom=0.20, top=0.965)
+        fig.subplots_adjust(left=0.188, right=0.988, bottom=0.20, top=0.90)
         ax.plot(plot_k, curves[20.0], color="#863DA1", lw=1.35, marker="D", markersize=4.2,
                 markevery=18, label=r"$\beta c=20$")
         for i, bc in enumerate([2.0, 0.2, 0.02]):
             ax.plot(plot_k, curves[bc], label=rf"$\beta c={bc:g}$", markevery=18,
                     **get_series_style(i))
-        ax.set(xscale="log", yscale="log", xlabel="Iteration $k$", ylabel="Mean gap")
+        ax.set(xscale="log", yscale="log", xlabel="Iteration $k$", ylabel="Mean gap",
+               title="Gap under diminishing stepsizes")
         ax.tick_params(which="minor", length=1.4)
         ax.legend(loc="lower left", fontsize=7.5, labelspacing=0.27, borderpad=0.25)
         plotstyle.save_figure(fig, os.path.join(fig_dir, "fig2_diminishing_stepsize.pdf"))
@@ -353,10 +354,13 @@ def run_experiment_3(problem, w1, fig_dir):
     labels = {"fixed": "Fixed throughout", "direct": "Diminishing from the start",
               "warm": "Warm start (1,000 fixed steps)"}
     with plt.rc_context(SANS_STYLE):
-        fig, axes = plt.subplots(1, 2, figsize=(7.55, 2.46))
-        fig.subplots_adjust(left=0.087, right=0.979, top=0.823, bottom=0.18, wspace=0.28)
+        fig, axes = plt.subplots(1, 2, figsize=(7.55, 2.56))
+        fig.subplots_adjust(left=0.087, right=0.979, top=0.775, bottom=0.18, wspace=0.28)
         shown = (updates <= 5000) & (updates % 20 == 0)
+        titles = {"far": r"Distant start, $e_1=45{,}000$",
+                  "near": r"Baseline start, $e_1\approx0.887$"}
         for ax, name, ylim in zip(axes, ("far", "near"), ((0.009, 1.1e5), (0.009, 2.2))):
+            ax.set_title(titles[name])
             ax.axvline(n_fixed, color=INK_MUTED, ls=":", lw=1)
             for i, (plan, label) in enumerate(labels.items()):
                 # Up to update 1,000 the warm start is identical to the fixed steps.
@@ -476,8 +480,10 @@ def run_experiment_5(problem, w1, fig_dir):
 
     # ------------------------------------------------------------------ figure
     with plt.rc_context(SANS_STYLE):
-        fig, axes = plt.subplots(1, 2, figsize=(7.3, 1.85), sharey=True)
-        fig.subplots_adjust(wspace=0.07, left=0.09, right=0.985, bottom=0.225, top=0.965)
+        fig, axes = plt.subplots(1, 2, figsize=(7.3, 1.98), sharey=True)
+        fig.subplots_adjust(wspace=0.07, left=0.09, right=0.985, bottom=0.215, top=0.895)
+        axes[0].set_title(r"Varying $c=\lambda$ on fixed data")
+        axes[1].set_title("Varying $L$ at fixed $c$ and $M$")
         for ax, rows in zip(axes, (vary_c, vary_L)):
             for i, r in enumerate(rows):
                 label = f"$c={r['c']:g}$" if r["changed"] == "c" else f"$L={r['L']:.2f}$"
