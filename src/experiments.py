@@ -10,8 +10,8 @@ Experiments
 2. Diminishing stepsizes and the choice of beta (Theorem 2) -> Figure 2
 3. Warm start from a distant and from a close start         -> Figure 3
 4. Mini-batching at an equal number of sample gradients     -> Table 1
-5. Conditioning: changing c alone and L alone, no penalty   -> Figure 4, Table 2
-6. Sample size, gradient counts and running time            -> Table 3
+5. Conditioning: changing c alone and L alone, no penalty   -> Figure 4
+6. Sample size, gradient counts and running time            -> Table 2
 
 Unless stated otherwise, gaps are means over 20 independent runs.
 """
@@ -424,8 +424,8 @@ def run_experiment_5(problem, w1, fig_dir):
     """Conditioning: change c alone, then L alone, then remove the penalty.
 
     All runs use beta = 2/c, alpha_1 = 1/L, the same w_1 and the same sample
-    draws.  Writes ``fig4_conditioning.pdf``; ``table`` holds the rows of
-    Table 2.  Parameters and return value as in ``run_experiment_1``.
+    draws.  Writes ``fig4_conditioning.pdf``; ``table`` holds the factors
+    quoted in the text.  Parameters and return value as in ``run_experiment_1``.
     """
     n_iter = 300_000
     record = make_log_grid(n_iter, 220) + 1
@@ -474,9 +474,10 @@ def run_experiment_5(problem, w1, fig_dir):
         prob = LogisticRegression(problem.X, problem.y, lam)
         prob.solve()
         h = np.linalg.eigvalsh(prob.hessian(prob.w_star))
-        gap = compute_mean_gap(prob, w1, stepsize, np.array([n_long + 1]), 653)[-1]
+        gaps = compute_mean_gap(prob, w1, stepsize, np.append(record, n_long + 1), 653)
         no_penalty.append({"lambda": lam, "local_condition_number": h[-1] / h[0],
-                           "gap_after_1e6_updates": gap})
+                           "gap_after_1e6_updates": gaps[-1]})
+    gaps_no_penalty = gaps[:-1]                              # lam = 0, drawn in Figure 4
 
     # ------------------------------------------------------------------ figure
     with plt.rc_context(SANS_STYLE):
@@ -488,6 +489,9 @@ def run_experiment_5(problem, w1, fig_dir):
             for i, r in enumerate(rows):
                 label = f"$c={r['c']:g}$" if r["changed"] == "c" else f"$L={r['L']:.2f}$"
                 ax.plot(record, r["gaps"], label=label, markevery=22, **get_series_style(i))
+            if rows is vary_c:
+                ax.plot(record, gaps_no_penalty, label="$c=0$", markevery=(11, 22),
+                        **get_series_style(4))
             ax.set(xscale="log", yscale="log", xlabel="Iteration $k$", xlim=(1, 4e5),
                    ylim=(2e-6, 6))
             ax.set_yticks([1e-5, 1e-3, 1e-1])
@@ -518,7 +522,7 @@ def run_experiment_6(w1):
     Returns
     -------
     dict
-        ``table`` holds the rows of Table 3.
+        ``table`` holds the rows of Table 2.
     """
     eps = 1e-3
     data = make_problem(n=200_000)

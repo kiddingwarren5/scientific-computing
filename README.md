@@ -45,8 +45,8 @@ computer described below. Experiments 5 and 6 take most of that time.
 | `figures/fig3_warm_start.pdf` | Figure 3 |
 | `figures/fig4_conditioning.pdf` | Figure 4 |
 | `results/table1_minibatch.csv` | Table 1 |
-| `results/table2_conditioning.csv` | Table 2 |
-| `results/table3_cost.csv` | Table 3 |
+| `results/exp5_conditioning.csv` | Factors quoted in the text of Experiment 5 |
+| `results/table2_cost.csv` | Table 2 |
 | `results/numbers.json` | All numbers above and those quoted in the text, grouped by experiment |
 
 ## What should match
@@ -54,7 +54,7 @@ computer described below. Experiments 5 and 6 take most of that time.
 * **Gaps, slopes, constants and gradient counts** use fixed random seeds. They should agree with the
   report to the digits shown there. The last digits in the files may differ on another machine because
   of floating-point rounding.
-* **Running times** (the `time_ms` columns of Tables 1 and 3) are measurements. They change from run to
+* **Running times** (the `time_ms` columns of Tables 1 and 2) are measurements. They change from run to
   run and from computer to computer, so they will not match the report exactly. Each one is the median
   of three repetitions with one BLAS thread. It excludes evaluating the risk.
 
@@ -86,8 +86,8 @@ lists the two packages, and pip installs their dependencies.
 | 2 | Do diminishing stepsizes give the rate 1/k, and what if `beta` is too small? | Figure 2 |
 | 3 | When does a warm start with fixed steps help? | Figure 3 |
 | 4 | Does a larger batch save gradients or time? | Table 1 |
-| 5 | How do `c` and `L` change the convergence? | Figure 4, Table 2 |
-| 6 | When is SG faster than full gradient descent? | Table 3 |
+| 5 | How do `c` and `L` change the convergence, and what if `c = 0`? | Figure 4 |
+| 6 | When is SG faster than full gradient descent? | Table 2 |
 
 ## Data
 

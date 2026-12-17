@@ -15,11 +15,11 @@ results/fig2_table.csv                  Figure 2 (table next to the plot)
 figures/fig3_warm_start.pdf             Figure 3
 figures/fig4_conditioning.pdf           Figure 4
 results/table1_minibatch.csv            Table 1
-results/table2_conditioning.csv         Table 2
-results/table3_cost.csv                 Table 3
+results/exp5_conditioning.csv           factors quoted in the text of Experiment 5
+results/table2_cost.csv                 Table 2
 results/numbers.json                    all numbers, including those quoted in the text
 
-All random number generators are seeded.  Only the running times (Tables 1 and 3)
+All random number generators are seeded.  Only the running times (Tables 1 and 2)
 change from run to run.
 """
 
@@ -102,9 +102,9 @@ def main():
         ("experiment4", "mini-batching", experiments.run_experiment_4,
          (problem, w1), "table1_minibatch"),
         ("experiment5", "conditioning", experiments.run_experiment_5,
-         (problem, w1, FIG_DIR), "table2_conditioning"),
+         (problem, w1, FIG_DIR), "exp5_conditioning"),
         ("experiment6", "sample size and running time", experiments.run_experiment_6,
-         (w1,), "table3_cost"),
+         (w1,), "table2_cost"),
     ]
     for name, title, func, args, table in steps:
         print(f"[{name}] {title} ...", flush=True)
